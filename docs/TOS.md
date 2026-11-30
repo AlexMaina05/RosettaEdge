@@ -21,8 +21,8 @@ Nella misura massima consentita dalla legge applicabile, lo sviluppatore di Rose
 - Decisioni mediche, danni alla salute o danni indiretti derivanti dall'utilizzo o dall'affidamento sui dati visualizzati nell'App.
 - Perdita di dati derivante dall'eliminazione dell'App o da problemi del sistema operativo iOS.
 
-## 4. Uso Consentito
-L'utente accetta di utilizzare l'App esclusivamente per scopi personali e non commerciali, nel rispetto delle leggi vigenti in materia di privacy e diritti d'autore.
+## 4. Licenza Open Source e Ambito di Utilizzo
+Il codice sorgente di RosettaEdge è software libero distribuito sotto licenza **GNU General Public License v3.0 (GPL-3.0)**, mentre la monografia tecnica e la documentazione sono rilasciate sotto licenza **Creative Commons CC BY 4.0**. Nell'uso clinico quotidiano, l'App è destinata alla consultazione informativa personale dei propri referti sanitari, nel pieno rispetto del disclaimer medico di cui alla Sezione 1.
 
 ## 5. Diritto Applicabile
 Questi Termini sono regolati dalla legislazione italiana ed europea.

@@ -17,9 +17,9 @@ Benvenuto in **RosettaEdge**, l'unica app progettata per tradurre i tuoi referti
 Al primo avvio, RosettaEdge ti guiderà nella configurazione di base per garantire la tua privacy.
 
 1. **Scorri il Carosello:** Leggi le introduzioni sulle funzionalità chiave.
-2. **Dati Anagrafici:** Inserisci il tuo **Nome**, **Cognome** e **Data di Nascita**. L'app genererà un *Codice Fiscale virtuale* basato sui tuoi dati per riconoscere i tuoi referti.
-3. **Modalità Anonima:** Se non possiedi un Codice Fiscale italiano (es. utente straniero / STP), attiva l'interruttore **"Non possiedo un Codice Fiscale"**. L'app utilizzerà il riconoscimento intelligente (Fuzzy Name Matching) per proteggerti.
-4. **Autorizzazione Salute:** Tocca **Consenti** quando viene richiesto l'accesso ad Apple Salute. Devi attivare tutti gli interruttori (Es. *Glicemia*, *Pressione*, *Colesterolo*) per permettere la scrittura.
+2. **Dati Anagrafici & Codice Fiscale:** Inserisci il tuo **Codice Fiscale** (custodito localmente nel Keychain hardware) insieme a **Nome** e **Cognome** per consentire all'*Identity Firewall* di distinguere i tuoi referti da quelli dei tuoi familiari.
+3. **Modalità Senza Codice Fiscale:** Se non possiedi un Codice Fiscale italiano (es. utente estero / STP), attiva l'interruttore **"Non possiedo un Codice Fiscale"**. L'app utilizzerà il riconoscimento intelligente sui nominativi (*Fuzzy Name Matching* Jaro-Winkler) per proteggere il tuo profilo.
+4. **Autorizzazione Salute:** Tocca **Consenti** quando viene richiesto l'accesso ad Apple Salute e attiva gli interruttori dei parametri vitali e metabolici (es. *Glicemia*, *Pressione Arteriosa*, *Frequenza Cardiaca*, *Peso*). Gli esami ematochimici di laboratorio (es. *Colesterolo*, *Trigliceridi*, *Creatinina*) vengono invece custoditi direttamente nei grafici del Vault FHIR R4 interno all'app.
 5. **Consenso GDPR:** Accetta i termini per l'elaborazione dei dati *On-Device*.
 
 ---
@@ -44,16 +44,15 @@ Puoi inviare i referti PDF scaricati dal tuo Fascicolo Sanitario Elettronico (FS
 1. Affianca RosettaEdge e l'app File.
 2. Trascina fisicamente uno o più PDF all'interno della schermata dell'app.
 
-> [!NOTE] 
-> Durante l'importazione, la **Dynamic Island** e le **Live Activities** mostreranno lo stato di elaborazione in tempo reale, specialmente se il referto richiede un'estrazione tramite Intelligenza Artificiale (OCR).
+> **Nota:** Durante l'importazione, la **Dynamic Island** e le **Live Activities** mostreranno lo stato di elaborazione in tempo reale, specialmente se il referto richiede un'estrazione tramite riconoscimento ottico (Apple Vision OCR).
 
 ---
 
 ## 4. Navigare nell'App
 
 ### Dashboard & Grafici
-* **Grafici Interattivi:** Scorri lungo le curve (sparkline) per leggere l'esatto valore temporale delle tue metriche (es. *Colesterolo Totale*).
-* **Badge Viola:** Se vedi un indicatore viola di fianco a un dato, significa che è stato estratto in via eccezionale dall'algoritmo visivo (OCR) e va considerato come *probabilistico*.
+* **Grafici Interattivi:** Scorri lungo le curve (sparkline) per leggere l'esatto valore temporale delle tue metriche sia da Apple Salute sia dal Vault FHIR R4 (es. *Colesterolo Totale*).
+* **Badge Viola (Revisione OCR):** Se un referto è una scansione priva di XML strutturato, i valori estratti da Apple Vision vengono mostrati in anteprima per la tua **conferma esplicita (Human-in-the-Loop)** prima del salvataggio e restano contrassegnati da un indicatore viola.
 
 ### Family Vault (Solo PRO)
 * **Accesso:** Recati nella tab **Archivio**.

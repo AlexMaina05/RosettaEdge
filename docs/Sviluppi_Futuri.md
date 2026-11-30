@@ -1,38 +1,32 @@
 # Sviluppi Futuri e Roadmap Architetturale (v4.0+)
 
-Avendo completato l'integrazione con Apple HealthKit, la messa in sicurezza multi-profilo (Family Vault), l'estensione ai Widget, i Background Tasks notturni, l'annotazione vettoriale dei PDF e la Companion App per watchOS (in rigoroso rispetto del GDPR Zero-Cloud), le seguenti funzionalità rappresentano i prossimi passi per trasformare RosettaEdge nel punto di riferimento HealthTech europeo.
+Avendo completato l'integrazione con Apple HealthKit, la messa in sicurezza multi-profilo (Family Vault), l'estensione ai Widget, i Background Tasks notturni, l'annotazione vettoriale dei PDF e la Companion App per watchOS (in rigoroso rispetto del GDPR Zero-Cloud), le seguenti direttrici rappresentano la roadmap architetturale di RosettaEdge.
 
 ---
 
 ## 1. Dashboard Olistica Proprietaria (Oltre i limiti di Apple Health)
-Apple Salute (HealthKit) limita storicamente i propri grafici nativi a un set predefinito di metriche (`HKQuantityTypeIdentifier`), escludendo parametri fondamentali della medicina di base (es. **Creatinina sierica, TSH, FT4, Transaminasi, Ferritina, Emoglobina Glicata**). 
-L'obiettivo è sviluppare un'interfaccia proprietaria in *Swift Charts* all'interno di RosettaEdge. L'App diventerà un aggregatore clinico assoluto: leggerà i dati autorizzati da Apple Salute e li intersecherà con i dati avanzati estratti dai referti FHIR archiviati nel Vault, offrendo al paziente (e al medico curante) un panorama ematologico completo e senza punti ciechi, superando i vincoli di sistema imposti da Cupertino.
+Apple Salute (HealthKit) limita i propri grafici quantitativi nativi a un set predefinito di metriche (`HKQuantityTypeIdentifier`), escludendo parametri fondamentali della medicina di laboratorio (es. **Creatinina sierica, TSH, FT4, Transaminasi, Ferritina, Emoglobina Glicata**).  
+L'obiettivo è espandere l'interfaccia in *Swift Charts* all'interno di RosettaEdge intersecando le serie di Apple Salute con le risorse FHIR R4 archiviate nel Vault locale per offrire al paziente e al medico curante un quadro longitudinale unificato.
 
 ---
 
-## 2. Desktop-Class App per iPadOS 17 (NavigationSplitView)
-Grazie al nuovissimo supporto nativo di HealthKit introdotto da Apple in **iPadOS 17**, il database sanitario è ora accessibile anche dai tablet. Il prossimo passo architetturale per la UI prevede l'abbandono del semplice `NavigationStack` in favore di un layout a `NavigationSplitView`. 
-Questo permetterà di sfruttare i display di grandi dimensioni: la sidebar laterale ospiterà il *Family Vault* e la lista dei pazienti, mentre la *Detail View* centrale renderizzerà simultaneamente il referto PDF originale (via `PDFKit`) e i modelli tridimensionali delle metriche cliniche.
+## 2. Desktop-Class App per iPadOS 17+ (`NavigationSplitView`)
+Grazie al supporto nativo di HealthKit introdotto su **iPadOS 17**, il prossimo passo per la UI prevede l'adozione di un layout `NavigationSplitView` per display di grandi dimensioni: la sidebar laterale ospiterà il *Family Vault*, mentre la vista centrale affiancherà il referto PDF originale (`PDFKit`) ai grafici clinici longitudinali.
 
 ---
 
----
-
-## 3. Estensione Ontologica Globale (SNOMED CT)
-Espandere l'attuale mappatura LOINC statica con un database vettoriale locale (es. SQLite/CoreData) contenente l'ontologia completa **SNOMED CT** e **ICD-10**. Questo permetterebbe di convertire in codice strutturato non solo le misurazioni vitali, ma anche patologie, farmaci prescritti e allergie per una mappatura clinica totale.
+## 3. Estensione Ontologica Globale (SNOMED CT & EHDS)
+Affiancare all'attuale dizionario LOINC un indice locale leggero con codifiche **SNOMED CT**, **ICD-10** e supporto per l'*International Patient Summary* (**HL7 FHIR IPS**) previsto dallo Spazio Europeo dei Dati Sanitari (**EHDS**).
 
 ---
 
-
-## 6. Integrazione Apple Intelligence (AppIntents e Siri)
-Sfruttando le nuove capacità semantiche di Siri (con esecuzione strettamente locale su Apple Silicon), implementare l'interrogazione vocale autonoma tramite il framework `AppIntents`. 
-Esempio di query: *"Ehi Siri, chiedi a RosettaEdge se il mio colesterolo e la mia creatinina sono peggiorati rispetto al referto dell'anno scorso"*.
+## 4. Integrazione On-Device Small Language Models & `AppIntents`
+Sfruttando modelli compatti quantizzati eseguiti interamente sul Neural Engine locale (`CoreML`) e il framework `AppIntents`, introdurre sintesi divulgative contestuali sui propri parametri di laboratorio senza alcuna connessione verso server cloud esterni.
 
 ---
 
-## 4. Porting Android (Kotlin / Jetpack Compose)
-In ottica di espansione del mercato, è prevista una versione per ecosistema Android. L'app nascerà inizialmente come versione "castrata" (esclusivamente come visualizzatore sicuro locale dei referti FSE e decodificatore XML/FHIR), per poi evolversi introducendo (eventualmente come tier Premium) la sincronizzazione con **Google Health Connect** (l'equivalente Android di Apple HealthKit). L'architettura manterrà il paradigma Zero-Cloud, processando i dati interamente sul dispositivo locale.
-
+## 5. Esplorazione Architetturale Android (Kotlin / Health Connect)
+Studio di fattibilità per una controparte nativa Android focalizzata inizialmente sulla decodifica locale HL7 CDA / FHIR R4 e visualizzazione cifrata dei referti FSE, con successiva integrazione verso **Google Health Connect** nel pieno rispetto del paradigma Zero-Cloud.
 
 ---
 

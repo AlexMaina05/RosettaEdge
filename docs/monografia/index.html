@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RosettaEdge: Monografia Tecnica Ufficiale | Alessandro Mainardi</title>
+  <title>RosettaEdge: Monografia Tecnica (44 Pag.) | A. Mainardi</title>
   <meta name="description" content="Monografia tecnica formale di RosettaEdge (44 pag., DOI: 10.5281/zenodo.23781231). Abstract, analisi minacce STRIDE e benchmark su hardware Apple Silicon.">
   <meta name="author" content="Alessandro Mainardi">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -17,7 +17,11 @@
   <meta property="og:url" content="https://alexmaina.dev/RosettaEdge/monografia/">
   <meta property="og:title" content="RosettaEdge: Monografia Tecnica Ufficiale (44 Pagine) | Alessandro Mainardi">
   <meta property="og:description" content="Monografia tecnica indipendente e specifica architetturale per l'interoperabilità semantica Zero-Cloud tra FSE 2.0 (HL7 CDA R2) e Apple HealthKit. DOI: 10.5281/zenodo.23781231.">
-  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="RosettaEdge — Monografia Tecnica Ufficiale di 44 Pagine">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="alexmaina.dev">
   <meta property="article:author" content="https://alexmaina.dev/about/">
@@ -25,9 +29,10 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Alex_Maina_">
   <meta name="twitter:title" content="RosettaEdge: Monografia Tecnica Ufficiale (44 Pagine)">
   <meta name="twitter:description" content="Trattato formale e specifica mobile edge Zero-Cloud per FSE 2.0 e Apple HealthKit. DOI: 10.5281/zenodo.23781231.">
-  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
   <meta name="twitter:creator" content="@Alex_Maina_">
 
   <!-- Google Scholar & Academic Indexing (Highwire Press Meta Tags) -->
@@ -69,7 +74,7 @@
         "@id": "https://alexmaina.dev/#person"
       },
       "datePublished": "2026-10-28",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-11-30",
       "inLanguage": "it",
       "numberOfPages": 44,
       "identifier": "10.5281/zenodo.23781231",
@@ -113,7 +118,8 @@
           "@type": "DefinedTerm",
           "name": "Zero-Cloud Architecture"
         }
-      ]
+      ],
+      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png"
     }
   ]
 }
@@ -139,6 +145,22 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #070b14;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -420,7 +442,7 @@
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 44px 20px 20px;
       position: relative;
       margin-top: 16px;
     }
@@ -490,6 +512,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
 
   <!-- Navigation -->
   <nav class="navbar">
@@ -561,7 +584,7 @@
     </div>
   </header>
 
-  <main class="container paper-layout">
+  <main id="main-content" class="container paper-layout">
 
     <!-- Interactive Online PDF Viewer -->
     <section class="viewer-card" id="viewer">
@@ -614,19 +637,19 @@
     <section class="content-box">
       <h2>Indice dei Contenuti della Monografia</h2>
       <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
-        La monografia si articola in 9 capitoli e 3 appendici formali, per complessive 44 pagine redatte secondo gli standard tipografici dell'ingegneria informatica.
+        La monografia si articola in 8 capitoli e 4 appendici formali (A–D), per complessive 44 pagine redatte secondo gli standard tipografici dell'ingegneria informatica.
       </p>
 
       <div class="toc-grid">
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 01</div>
           <div class="toc-title">Introduzione e Contesto</div>
-          <div class="toc-desc">Il paradosso del PDF sanitario (<em>data tomb</em>), analisi della centralizzazione cloud e formalizzazione dei 6 contributi scientifici di RosettaEdge.</div>
+          <div class="toc-desc">Il paradosso del PDF sanitario (<em>data tomb</em>), analisi della centralizzazione cloud e formalizzazione dei 6 contributi ingegneristici di RosettaEdge.</div>
         </div>
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 02</div>
           <div class="toc-title">Stato dell'Arte &amp; Standard</div>
-          <div class="toc-desc">Analisi comparativa: FSE 2.0 (DPCM 29/09/2023), ontologie LOINC e UCUM, Apple HealthKit e lo standard HL7 FHIR R4.</div>
+          <div class="toc-desc">Analisi comparativa: FSE 2.0 (Decreto 7 settembre 2023), ontologie LOINC e UCUM, Apple HealthKit e lo standard HL7 FHIR R4.</div>
         </div>
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 03</div>
@@ -641,27 +664,27 @@
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 05</div>
           <div class="toc-title">Supporto Decisionale Clinico (CDS)</div>
-          <div class="toc-desc">Actor analitico Swift asincrono per l'identificazione di trend avversi longitudinali (rigidità arteriosa, peggioramento lipidico) e conformità MDR 2017/745.</div>
+          <div class="toc-desc">Actor analitico Swift asincrono per l'identificazione di trend avversi longitudinali (ESC/ESH 2023 e ADA 2024) e confini MDR 2017/745.</div>
         </div>
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 06</div>
-          <div class="toc-title">Ingegneria Software & Apple Ecosystem</div>
-          <div class="toc-desc">Architettura Clean/MVVM, Swift Concurrency senza lock (Actors), pipeline di persistenza SwiftData Class A e Share Extension per ingestion da file system.</div>
+          <div class="toc-title">Ingegneria Software &amp; Apple Ecosystem</div>
+          <div class="toc-desc">Swift Concurrency senza lock (Actors), persistenza SwiftData Class A, companion watchOS e coda Producer-Consumer per la Share Extension.</div>
         </div>
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 07</div>
-          <div class="toc-title">Valutazione Sperimentale & Benchmark</div>
-          <div class="toc-desc">Test suite TDD multi-tier, stress test avversariali (fuzzing), benchmark XCTest su iPhone 15 Pro vs 13 con metriche XCTClock/Memory/CPU ed Energy Trace.</div>
+          <div class="toc-title">Valutazione Sperimentale &amp; Benchmark</div>
+          <div class="toc-desc">Test suite TDD a 5 livelli, fuzzing avversario, benchmark XCTest su iPhone 15 Pro vs 13 con metriche XCTClock/Memory/CPU ed Energy Trace.</div>
         </div>
         <div class="toc-card">
           <div class="toc-num">CAPITOLO 08</div>
-          <div class="toc-title">Conclusioni e Sviluppi Futuri</div>
-          <div class="toc-desc">Sintesi dei risultati, limiti metodologici e roadmap evolutiva verso modelli SLM on-device (CoreML) per la spiegabilità dei referti.</div>
+          <div class="toc-title">Conclusioni, EHDS e Sviluppi Futuri</div>
+          <div class="toc-desc">Sintesi dei risultati, convergenza verso lo Spazio Europeo dei Dati Sanitari (EHDS) e proposta di modelli SLM on-device (CoreML).</div>
         </div>
         <div class="toc-card">
-          <div class="toc-num">CAPITOLO 09</div>
-          <div class="toc-title">Appendici Ontologiche &amp; Schemi</div>
-          <div class="toc-desc">Matrici LOINC &rarr; HealthKit / FHIR R4, payload XML CDA annotato, specifica XcodeGen e modello di citazione formale.</div>
+          <div class="toc-num">APPENDICI A–D</div>
+          <div class="toc-title">Appendici Ontologiche &amp; Specifiche</div>
+          <div class="toc-desc">Catalogo LOINC &rarr; HealthKit / Vault FHIR R4, payload XML CDA annotato, specifica XcodeGen e guida alla citazione bibliografica.</div>
         </div>
       </div>
     </section>
@@ -674,16 +697,17 @@
       </p>
 
       <div class="citation-box">
-        <button class="copy-btn" id="copyBtn" onclick="copyBibtex()">Copia</button>
-        <pre class="citation-code" id="bibtexCode">@article{mainardi2026rosettaedge,
-  author    = {Mainardi, Alessandro},
-  title     = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},
-  year      = {2026},
-  month     = {10},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23781231},
-  url       = {https://doi.org/10.5281/zenodo.23781231},
-  note      = {Monografia Tecnica Indipendente, 44 pagine. Validazione sperimentale su iOS 17 e watchOS 10.}
+        <button type="button" class="copy-btn" id="copyBtn" onclick="copyBibtex()">Copia</button>
+        <pre class="citation-code" id="bibtexCode">@techreport{mainardi2026rosettaedge,
+  author      = {Mainardi, Alessandro},
+  title       = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},
+  type        = {Technical Monograph},
+  institution = {Zenodo},
+  year        = {2026},
+  month       = {10},
+  doi         = {10.5281/zenodo.23781231},
+  url         = {https://doi.org/10.5281/zenodo.23781231},
+  note        = {Monografia Tecnica Indipendente, 44 pagine. ORCID: 0009-0003-7003-7247}
 }</pre>
       </div>
     </section>
@@ -694,10 +718,10 @@
   <footer>
     <div class="container footer-content">
       <div>
-        <strong>RosettaEdge</strong> &middot; Progetto Open Source di Alessandro Mainardi &copy; 2026
+        <strong>RosettaEdge</strong> &middot; Progetto Indipendente Open Source di Alessandro Mainardi &copy; 2026
         <br>
         <span style="font-size: 0.8rem; color: var(--text-dim);">
-          DOI: <a href="https://doi.org/10.5281/zenodo.23781231" target="_blank" rel="noopener" style="color: var(--text-muted);">10.5281/zenodo.23781231</a> &middot; ORCID: 0009-0003-7003-7247
+          DOI: <a href="https://doi.org/10.5281/zenodo.23781231" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);">10.5281/zenodo.23781231</a> &middot; ORCID: 0009-0003-7003-7247 &middot; Codice: GPL-3.0 &middot; Monografia: CC BY 4.0
         </span>
       </div>
       <div class="footer-links">

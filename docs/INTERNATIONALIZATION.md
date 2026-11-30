@@ -2,7 +2,7 @@
 *Documento strategico per l'espansione nel mercato sanitario europeo.*
 
 ## Il Contesto
-Allo stato attuale (v1.0), l'app è verticalizzata sull'architettura italiana. Identifica la proprietà dei referti FSE basandosi unicamente sul Namespace OID del **Codice Fiscale** (`http://hl7.it/sid/codiceFiscale`) ed esige un input di 16 caratteri nell'Onboarding.
+Allo stato attuale (v3.0), l'app è verticalizzata sull'architettura italiana. Identifica la proprietà dei referti FSE basandosi sull'OID del **Codice Fiscale** (`urn:oid:2.16.840.1.113883.2.9.4.3.2` / `http://hl7.it/sid/codiceFiscale`) con fallback su *Fuzzy Name Matching* per i soggetti STP/esteri.
 
 Per espandere l'app nei principali mercati europei (dove lo standard HL7 CDA / FHIR è altrettanto utilizzato ma con chiavi primarie diverse), non serve riscrivere il core engine. È sufficiente istruire il parser a riconoscere le "targhe" sanitarie dei Ministeri esteri.
 

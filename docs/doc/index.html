@@ -17,16 +17,21 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://alexmaina.dev/RosettaEdge/doc/">
   <meta property="og:title" content="RosettaEdge — Documentazione Tecnica & Monografia">
-  <meta property="og:description" content="Documentazione Tecnica e Monografia Scientifica di RosettaEdge: architettura mobile edge on-device tra FSE 2.0 (HL7 CDA R2) e Apple HealthKit di Alessandro Mainardi.">
-  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta property="og:description" content="Documentazione Tecnica e Monografia Indipendente di RosettaEdge: architettura mobile edge on-device tra FSE 2.0 (HL7 CDA R2) e Apple HealthKit di Alessandro Mainardi.">
+  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="RosettaEdge — Documentazione Tecnica e Specifiche LOINC/UCUM">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="alexmaina.dev">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Alex_Maina_">
   <meta name="twitter:title" content="RosettaEdge — Documentazione Tecnica & Monografia">
   <meta name="twitter:description" content="Specifiche di sistema, pipeline deterministica LOINC -> HealthKit on-device, conformità Zero-Cloud e GDPR Art. 9.">
-  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
   <meta name="twitter:creator" content="@Alex_Maina_">
 
   <!-- Schema.org JSON-LD Structured Data -->
@@ -69,8 +74,7 @@
       "sameAs": [
         "https://orcid.org/0009-0003-7003-7247",
         "https://www.wikidata.org/wiki/Q141886579",
-        "https://github.com/AlexMaina05",
-        "https://alexmaina.dev/"
+        "https://github.com/AlexMaina05"
       ]
     },
     {
@@ -84,33 +88,37 @@
         "@id": "https://alexmaina.dev/#person"
       },
       "about": {
-        "@type": "SoftwareApplication",
+        "@type": "SoftwareSourceCode",
         "@id": "https://alexmaina.dev/RosettaEdge/#software",
         "name": "RosettaEdge",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "iOS 17.0+, watchOS 10.0+",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "EUR"
-        },
-        "url": "https://alexmaina.dev/RosettaEdge/"
-      }
+        "url": "https://alexmaina.dev/RosettaEdge/",
+        "codeRepository": "https://github.com/AlexMaina05/RosettaEdge",
+        "programmingLanguage": "Swift 5.10"
+      },
+      "datePublished": "2026-10-28",
+      "dateModified": "2026-11-30",
+      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png"
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://alexmaina.dev/RosettaEdge/#article",
+      "@id": "https://alexmaina.dev/RosettaEdge/monografia/#article",
       "headline": "RosettaEdge: Architettura Software Mobile Edge per l'Interoperabilità Semantica tra Fascicolo Sanitario Elettronico e Apple HealthKit",
       "name": "Monografia Tecnica RosettaEdge",
-      "description": "Monografia scientifica di 44 pagine in formato ISO A4 con benchmark prestazionali on-device (<100ms), transcodifica deterministica LOINC -> HealthKit e conformità GDPR Art. 9.",
-      "url": "https://alexmaina.dev/RosettaEdge/rosettaedge-monografia-tecnica.pdf",
-      "sameAs": "https://doi.org/10.5281/zenodo.23781231",
+      "description": "Monografia tecnica indipendente di 44 pagine in formato ISO A4 con benchmark prestazionali on-device (32.5–409.1 ms end-to-end su iPhone 15 Pro), transcodifica deterministica LOINC -> HealthKit e conformità GDPR Art. 9.",
+      "url": "https://alexmaina.dev/RosettaEdge/monografia/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.23781231",
+        "https://www.wikidata.org/wiki/Q142075894"
+      ],
       "author": {
         "@id": "https://alexmaina.dev/#person"
       },
       "numberOfPages": 44,
       "inLanguage": "it-IT",
-      "license": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-10-28",
+      "dateModified": "2026-11-30",
+      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png"
     }
   ]
 }
@@ -143,6 +151,18 @@
     <h1>RosettaEdge — Documentazione Tecnica &amp; Specifiche LOINC/UCUM</h1>
     <p>Caricamento del portale interattivo Docsify con specifiche ontologiche, test harness e guide all'integrazione di RosettaEdge...</p>
   </div>
+  <noscript>
+    <main style="max-width: 820px; margin: 40px auto; padding: 24px; color: #f1f5f9; font-family: system-ui, sans-serif; line-height: 1.7;">
+      <h2>Accesso Diretto alla Documentazione (Modalità Senza JavaScript)</h2>
+      <ul>
+        <li><a href="../README.md" style="color: #00e5ff;">Panoramica Architetturale (README.md)</a></li>
+        <li><a href="../tdd.md" style="color: #00e5ff;">Technical Design Document (tdd.md)</a></li>
+        <li><a href="../GUIDA_UTENTE.md" style="color: #00e5ff;">Guida Utente Operativa (GUIDA_UTENTE.md)</a></li>
+        <li><a href="../DPIA.md" style="color: #00e5ff;">Valutazione d'Impatto DPIA (DPIA.md)</a></li>
+        <li><a href="../monografia/" style="color: #00e5ff;">Monografia Tecnica Ufficiale (44 Pagine)</a></li>
+      </ul>
+    </main>
+  </noscript>
   <script>
     const isProduction = location.hostname.includes('alexmaina.dev');
     const basePath = isProduction ? '/RosettaEdge/' : '../';

@@ -30,7 +30,7 @@ Il vincolo normativo fondamentale è la **Privacy (GDPR Art. 9)**: la transcodif
 ### 1.2 The RosettaEdge Solution (Hybrid Ingestion Architecture)
 **RosettaEdge** risolve il problema adottando una duplice architettura nativa ("Best of Both Worlds"):
 1. **Ingestione Documentale Globale (`HKCDADocumentSample`):** Estrae il payload CDA XML puro e lo inietta direttamente in HealthKit come documento clinico nativo, garantendo l'archiviazione del referto ufficiale (lettere di dimissione, referti radiologici) senza alcuna perdita di metadati.
-2. **Estrazione Quantitativa Selettiva (`HKQuantitySample`):** Parallelamente, il *Rosetta Engine* transcodifica l'XML in FHIR R4 JSON. Se rileva parametri numerici mappabili (es. glicemia, colesterolo, battito tramite codici LOINC), genera e salva in Salute anche i relativi campioni quantitativi (`HKQuantitySample`). Questo permette di popolare automaticamente i grafici storici dell'app nativa.
+2. **Estrazione Quantitativa Selettiva (`HKQuantitySample`) & Vault FHIR R4:** Parallelamente, il *Rosetta Engine* transcodifica l'XML in risorse FHIR R4. I parametri vitali e antropometrici mappabili (es. glicemia, pressione arteriosa, saturazione, battito tramite codici LOINC) vengono scritti in Salute come `HKQuantitySample`, mentre la chimica clinica di laboratorio (profilo lipidico, elettroliti, creatinina) viene isolata nel Vault crittografato SwiftData come risorse FHIR R4 `Observation`.
 
 ---
 
@@ -80,9 +80,9 @@ public final class VaultDocument {
 ### 3.2 Dual-Routing Engine (Prevenzione Inquinamento Dati)
 L'AppViewModel implementa un Security Checkpoint:
 1. Estrae il Codice Fiscale del Paziente (dal CDA o tramite regex OCR).
-2. Lo incrocia con i dati biometrici del proprietario dell'iPhone recuperati dal certificato primario HealthKit.
+2. Lo incrocia con il profilo anagrafico cifrato del proprietario dell'iPhone custodito nel Keychain di sistema (vincolato al Secure Enclave).
 - **Match Positivo**: I dati vengono salvati in Apple Health e nel Vault locale.
-- **Match Negativo (Familiare)**: Intervento di Anti-Inquinamento. Il salvataggio su HealthKit viene abortito (Throw `RosettaError.unmatchedFiscalCode`), e il reperto viene dirottato esclusivamente sul `ModelContext` del Family Vault.
+- **Match Negativo (Familiare)**: Intervento di Anti-Inquinamento. Il salvataggio su HealthKit viene abortito (Throw `RosettaError.unmatchedFiscalCode`), e il referto viene dirottato esclusivamente sul `ModelContext` del Family Vault.
 
 ### 3.3 Paywall & Freemium Architecture (Family Vault)
 L'integrazione del modello Freemium si innesta direttamente nel Security Checkpoint.
@@ -110,14 +110,14 @@ Il bridge (`HealthKitBridge.swift`) instrada i parametri vitali su `HKQuantityTy
 
 | Metrica (Categoria) | LOINC (Primary) | Target Storage (Doppio Binario) | Unità UCUM |
 |---------------------|-----------------|---------------------------------|------------|
-| **Metabolismo** (Glicemia) | `15074-8` | `.bloodGlucose` | `mg/dL` |
+| **Metabolismo** (Glicemia Sierica) | `2345-7` (`15074-8` mmol/L) | `.bloodGlucose` | `mg/dL` |
 | **Profilo Lipidico** (Colesterolo Totale) | `2093-3` | `SwiftData FHIR R4 Vault` | `mg/dL` |
 | **Profilo Lipidico** (Trigliceridi) | `2571-8` | `SwiftData FHIR R4 Vault` | `mg/dL` |
 | **Cardiologia** (Pressione Sistolica) | `8480-6` | `.bloodPressureSystolic` | `mmHg` |
 | **Cardiologia** (HRV - SDNN) | `80404-7` | `.heartRateVariabilitySDNN` | `ms` |
 | **Antropometria** (BMI) | `39156-5` | `.bodyMassIndex` | `count` |
 | **Antropometria** (Massa Grassa) | `41982-0` | `.bodyFatPercentage` | `%` |
-| **Vitamine** (Vitamina D Sierica) | `1649-3` | `SwiftData FHIR R4 Vault` | `ng/mL` |
+| **Vitamine** (25-OH Vitamina D Sierica) | `1989-3` | `SwiftData FHIR R4 Vault` | `ng/mL` |
 | **Minerali** (Magnesio Sierico) | `19123-9` | `SwiftData FHIR R4 Vault` | `mg/dL` |
 
 *(Nota: La tabella sovrastante è un estratto. L'architettura supporta oltre 30 mappature LOINC native, includendo tossicologia, elettroliti e fitness avanzato come il VO2 Max).*
@@ -135,8 +135,8 @@ Se `CGPDFDocument` non individua payload `application/xml`:
 1. Viene instanziato `VisionOCRExtractor` che renderizza il raster e invoca `VNRecognizeTextRequest` sfruttando la **Apple Neural Engine**.
 2. Utilizza un motore Regex euristico per individuare pattern clinici (es. `(?i)Colesterolo.*?(\d{3})\s*mg`).
 
-### 5.2 Audit Trail (Valenza Medico-Legale)
-Per preservare la rigorosità del dato medico, i campioni estratti via OCR vengono generati escludendo il documento CDA in HealthKit e marcati con metadati espliciti `["EXTRACTION_METHOD": "APPLE_VISION_OCR_FALLBACK"]`. L'interfaccia SwiftUI etichetta visivamente questi campioni con un badge viola (Dato Probabilistico).
+### 5.2 Audit Trail & Human-in-the-Loop (Valenza Medico-Legale)
+Per preservare la rigorosità del dato medico, le tuple estratte via OCR non vengono mai iniettate automaticamente in HealthKit, ma vengono poste in stato di revisione (`PendingHumanReview`). Solo dopo la conferma visiva esplicita dell'utente (*Human-in-the-Loop*) i campioni confermati vengono persistiti escludendo il documento CDA e marcati con metadati espliciti `["EXTRACTION_METHOD": "APPLE_VISION_OCR_FALLBACK"]`. L'interfaccia SwiftUI etichetta visivamente questi campioni con un badge viola (Dato Verificato da OCR).
 
 ### 5.3 PDF Vector Annotations (PDFKit)
 Per garantire all'utente il controllo visivo, il sistema esegue una complessa trasformazione di coordinate:
@@ -157,26 +157,26 @@ Per consumare decine di PDF accodati, viene registrato un `BGProcessingTask` (ri
 - **Headless Context**: L'App innesca un `ModelContainer` puramente slegato dalla UI.
 - L'esecuzione massiva avviene esclusivamente quando l'iPhone è inattivo e in carica, azzerando il *battery drain* attivo percepito dall'utente.
 
-### 6.3 watchOS Companion App (Shared App Group)
-Per le limitazioni energetiche (e l'impossibilità di leggere HealthKit nativo in background persistente), il target iOS serializza le *ultime misurazioni critiche* in un `UserDefaults(suiteName: "group.dev...")` transitorio.
-Il target `RosettaWatch` (compilato sotto direttive `#if os(watchOS)`) consuma i dati e aggiorna le sue Complicazioni e `Gauge` interattivi, fornendo alert di Medicina Preventiva direttamente al polso senza risvegliare il SoC dell'iPhone.
+### 6.3 watchOS Companion App (HealthKit Sync & WatchConnectivity)
+Oltre alla sincronizzazione locale cifrata del database HealthKit tra iPhone e Apple Watch, il target iOS trasmette i riepiloghi delle ultime misurazioni critiche tramite `WCSession.default.updateApplicationContext(...)` (`WatchConnectivity`) e li persiste localmente su watchOS in `UserDefaults(suiteName: "group.dev.alexmaina.rosettaedge")` per l'accesso immediato da parte dei widget.
+Il target `RosettaWatch` (compilato sotto direttive `#if os(watchOS)`) consuma i dati e aggiorna le sue Complicazioni e `Gauge` interattivi direttamente al polso senza alcuna dipendenza da server cloud.
 
 ---
 
 ## 7. Sicurezza, Crittografia & Compliance (GDPR Art. 9)
 
 ### 7.1 Isolamento Rete (Zero-Cloud)
-Il framework `Foundation.URLSession` è assente dalla business logic. Tutte le inferenze LLM/Vision e le computazioni FHIR avvengono localmente. Nessun dato varca il perimetro del dispositivo.
+Il framework `Foundation.URLSession` è assente dalla business logic. Tutte le inferenze Vision e le computazioni FHIR avvengono localmente. Nessun dato varca il perimetro del dispositivo.
 
 ### 7.2 Crittografia AES-256 e Secure Enclave
-Il gruppo IPC necessita dell'entitlement di crittografia *Data At Rest* a schermo bloccato:
+Il database principale SwiftData (Vault personale e Family Vault) è cifrato con protezione massima `NSFileProtectionComplete` (chiave espulsa dalla RAM al blocco dello schermo). Unicamente la coda di transito dell'App Group condiviso (`ShareExtension` -> Main App) utilizza l'entitlement:
 
 ```xml
 <key>com.apple.developer.default-data-protection</key>
 <string>NSFileProtectionCompleteUntilFirstUserAuthentication</string>
 ```
 
-Questa stringa garantisce che le chiavi crittografiche (AES-256) utilizzate per proteggere il filesystem dell'App Group vengano distrutte dalla **Secure Enclave** nel momento in cui il telefono viene riavviato e non sbloccato. 
+Questa classe consente alla Share Extension di accodare in sicurezza i file ricevuti in background, rimuovendoli atomicamente non appena ingeriti nel Vault Classe A. 
 
 ### 7.3 Privacy Screen e Biometria
 Tramite l'hook sul ciclo di vita `scenePhase`:
@@ -205,11 +205,11 @@ Il codice UI è ottimizzato per l'inclusività:
 ---
 
 
-### 8.2 Dynamic Theme Engine (Global Tinting)
+### 8.3 Dynamic Theme Engine (Global Tinting)
 La personalizzazione cosmetica dell'app è centralizzata tramite l'enumeratore `AppTheme` e propagata attraverso l'albero delle View SwiftUI usando `@AppStorage("appThemeName")`.
 Il colore di base (Default: `.blue`) viene applicato globalmente istanziando un modificatore `.tint(themeColor)` al livello radice (`MainAppView.swift`). Se l'utente tenta di selezionare un colore alternativo senza disporre dello sblocco `isProUnlocked`, il motore interrompe l'assegnazione e lancia un alert UI (Up-Sell).
 
-### 8.3 Tutorial Onboarding (TabView Carousel)
+### 8.4 Tutorial Onboarding (TabView Carousel)
 Il flusso iniziale (`OnboardingView`) non è più un semplice modulo statico. Utilizza un `TabView` bindato a un `@State private var currentPage` per scorrere un carosello di sotto-viste descrittive. Il pulsante di conferma finale ("Inizia") è vincolato alla compilazione del form anagrafico e al toggle di consenso GDPR (Art. 9).
 
 ## 9. Quality Assurance, Testing & Build (XcodeGen)
@@ -225,11 +225,10 @@ Per la certificazione di stabilità biomedica, il framework core usa una suite d
 - **UI/UX:** Implementato il modificatore custom `.liquidGlass()` basato su materiali traslucidi SwiftUI compatibili con iOS 17.0+.
 - **Concorrenza:** Migrazione completa a `@Observable` e introduzione di `VaultModelActor` per query thread-safe in background.
 
-### 7.4 Backup iCloud e CloudKit (Opt-In)
-Il *Family Vault* supporta la sincronizzazione opzionale tramite il **CloudKit Private Database** di Apple.
-- **Architettura a Doppio Container:** In base alla variabile `isCloudSyncEnabled` in `UserDefaults`, `RosettaEdgeApp.swift` inizializza `ModelConfiguration` con `cloudKitDatabase: .automatic` oppure `.none`.
-- **GDPR Compliance:** Dato che sfrutta il database privato dell'utente associato al suo Apple ID, l'infrastruttura CloudKit rimane invisibile agli sviluppatori e crittografata end-to-end. Il passaggio invalida il termine "Zero-Cloud" mutandolo in "Zero-Server-Terzi".
-- **Limiti di SwiftData:** Per supportare CloudKit, il vincolo di unicità (`@Attribute(.unique)`) su `VaultDocument.id` è stato rimosso in favore degli identificativi nativi di CloudKit, e tutti gli attributi del modello hanno ora valori di default espliciti.
+### 7.4 Disabilitazione Esplicita CloudKit (Garanzia Zero-Cloud)
+Per preservare in modo deterministico l'invariante `NetworkTraffic(d) = ∅` e scongiurare qualsiasi replica implicita di metadati clinici su server remoti:
+- **Isolamento del Container SwiftData:** `RosettaEdgeApp.swift` inizializza sempre `ModelConfiguration` con `cloudKitDatabase: .none`, disabilitando a livello di framework qualsiasi sincronizzazione automatica verso CloudKit.
+- **Sovranità dell'Utente:** I dati rimangono esclusivamente nel datastore cifrato locale (`NSFileProtectionComplete`), lasciando alle preferenze di sistema di iOS (es. Backup locale cifrato o Protezione Avanzata dei Dati scelta autonomamente dall'utente) la custodia del dispositivo.
 
 
 ---

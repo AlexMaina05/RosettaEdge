@@ -13,7 +13,7 @@ Il trattamento locale è strettamente necessario per l'erogazione del servizio d
 
 | Minaccia | Probabilità | Gravità | Rischio | Misura di Mitigazione (Implementata) |
 |----------|-------------|---------|---------|----------------------------------------|
-| **Data Breach (Furto Dispositivo)** | Alta | Critica | **Alto** | Crittografia *Data at Rest* `FileProtectionType.completeUntilFirstUserAuthentication`. Blocco biometrico in-app (FaceID) forzato in multitasking. PII memorizzate nel Keychain. |
+| **Data Breach (Furto Dispositivo)** | Alta | Critica | **Alto** | Crittografia *Data at Rest* `FileProtectionType.complete` sul Vault SwiftData (`completeUntilFirstUserAuthentication` unicamente sulla coda temporanea IPC). Blocco biometrico in-app (FaceID) forzato in multitasking. PII memorizzate nel Keychain. |
 | **Inquinamento Dati Medici (Inesattezza)** | Media | Alta | **Medio** | 1) Iniezione HL7 XML deterministica. 2) I dati estratti tramite euristiche OCR richiedono conferma esplicita *Human-in-the-loop*. 3) Sistema di rilevamento anomalia Codice Fiscale per proteggere HealthKit dai referti di familiari. |
 | **Leakage verso Cloud/Terzi** | Bassa | Critica | **Basso** | Assenza fisica di stack di rete nell'app. Impossibilità tecnica di esfiltrazione dei dati. |
 | **Persistenza File Temporanei IPC** | Media | Media | **Medio** | Operazioni atomiche di pulizia: blocco `defer { try? FileManager.default.removeItem(...) }` per garantire Zero-Retention nella Share Extension. |

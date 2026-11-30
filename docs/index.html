@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RosettaEdge | Mobile Edge Zero-Cloud per FSE 2.0 e Apple HealthKit</title>
-  <meta name="description" content="RosettaEdge: architettura mobile-edge Zero-Cloud per l'interoperabilità tra FSE 2.0 (HL7 CDA R2) e Apple HealthKit. Progetto indipendente di Alessandro Mainardi e monografia tecnica di 44 pagine.">
+  <title>RosettaEdge | Ponte Zero-Cloud FSE 2.0 e Apple Health</title>
+  <meta name="description" content="RosettaEdge: architettura mobile-edge Zero-Cloud per l'interoperabilità tra FSE 2.0 (HL7 CDA R2) e Apple HealthKit. Progetto di Alessandro Mainardi.">
   <meta name="author" content="Alessandro Mainardi">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#070913">
@@ -17,15 +17,20 @@
   <meta property="og:url" content="https://alexmaina.dev/RosettaEdge/">
   <meta property="og:title" content="RosettaEdge — Mobile Edge Zero-Cloud per FSE 2.0 e Apple HealthKit">
   <meta property="og:description" content="Pipeline deterministica on-device tra HL7 CDA R2 e Apple HealthKit. Privacy-by-Design, Identity Firewall, Secure Enclave e Clinical Decision Support sviluppati da Alessandro Mainardi.">
-  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta property="og:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Architettura RosettaEdge Mobile Edge Zero-Cloud per FSE 2.0 e Apple HealthKit">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="alexmaina.dev">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Alex_Maina_">
   <meta name="twitter:title" content="RosettaEdge | Mobile Edge Zero-Cloud per FSE 2.0 e Apple HealthKit">
   <meta name="twitter:description" content="Ingegneria del software sanitario: transcodifica ontologica LOINC -> HealthKit / FHIR R4 on-device, zero-cloud e privacy-by-design.">
-  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp">
+  <meta name="twitter:image" content="https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png">
   <meta name="twitter:creator" content="@Alex_Maina_">
 
   <!-- Schema.org Structured Data -->
@@ -68,41 +73,39 @@
       "sameAs": [
         "https://orcid.org/0009-0003-7003-7247",
         "https://www.wikidata.org/wiki/Q141886579",
-        "https://github.com/AlexMaina05",
-        "https://alexmaina.dev/"
+        "https://github.com/AlexMaina05"
       ]
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "SoftwareSourceCode",
       "@id": "https://alexmaina.dev/RosettaEdge/#software",
       "name": "RosettaEdge",
-      "applicationCategory": "HealthApplication",
-      "operatingSystem": "iOS 17.0+, watchOS 10.0+",
       "author": {
         "@id": "https://alexmaina.dev/#person"
       },
       "description": "Architettura software mobile edge per l'interoperabilità semantica tra Fascicolo Sanitario Elettronico (HL7 CDA R2) e Apple HealthKit con tecnologia Zero-Cloud e crittografia Secure Enclave.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "EUR"
-      },
       "softwareRequirements": "iOS 17.0 o successivo, watchOS 10.0 o successivo",
-      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.webp",
+      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png",
       "codeRepository": "https://github.com/AlexMaina05/RosettaEdge",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "isBasedOn": {
-        "@id": "https://doi.org/10.5281/zenodo.23781231"
-      }
+        "@type": "ScholarlyArticle",
+        "@id": "https://alexmaina.dev/RosettaEdge/monografia/#article",
+        "name": "RosettaEdge: Monografia Tecnica Ufficiale",
+        "url": "https://alexmaina.dev/RosettaEdge/monografia/",
+        "sameAs": "https://doi.org/10.5281/zenodo.23781231"
+      },
+      "programmingLanguage": "Swift 5.10",
+      "runtimePlatform": "iOS 17.0+, watchOS 10.0+"
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://doi.org/10.5281/zenodo.23781231",
+      "@id": "https://alexmaina.dev/RosettaEdge/monografia/#article",
       "headline": "RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilità Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit",
       "author": {
         "@id": "https://alexmaina.dev/#person"
       },
-      "datePublished": "2026-10",
+      "datePublished": "2026-10-28",
       "inLanguage": "it",
       "identifier": "10.5281/zenodo.23781231",
       "sameAs": [
@@ -113,7 +116,10 @@
         "@type": "Organization",
         "name": "Zenodo / CERN Open Science"
       },
-      "url": "https://doi.org/10.5281/zenodo.23781231"
+      "url": "https://alexmaina.dev/RosettaEdge/monografia/",
+      "dateModified": "2026-11-30",
+      "image": "https://alexmaina.dev/RosettaEdge/assets/images/rosetta-edge.png",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }
@@ -141,6 +147,24 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 96px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #04101d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -460,7 +484,7 @@
       background: #030712;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 42px 16px 16px;
       font-family: var(--mono);
       font-size: 0.8rem;
       color: #93c5fd;
@@ -468,6 +492,8 @@
       margin-top: 16px;
       line-height: 1.5;
       position: relative;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
     .copy-btn {
       position: absolute;
@@ -607,16 +633,20 @@
         overflow-x: auto;
         gap: 14px;
         padding-bottom: 4px;
+        padding-right: 16px;
         white-space: nowrap;
         scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 90%, transparent 100%);
       }
       .nav-links::-webkit-scrollbar { display: none; }
     }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
 
-  <div class="ambient-mesh"></div>
+  <div class="ambient-mesh" aria-hidden="true"></div>
 
   <!-- Header -->
   <header class="site-header">
@@ -645,7 +675,7 @@
   <section class="hero">
     <div class="container">
       <a href="https://alexmaina.dev/about/" class="author-pill" title="Profilo Ufficiale di Alessandro Mainardi">
-        <img src="https://alexmaina.dev/assets/images/profile.webp" alt="Alessandro Mainardi" onerror="this.style.display='none'">
+        <img src="https://alexmaina.dev/assets/images/profile.webp" alt="Alessandro Mainardi" width="22" height="22" onerror="this.style.display='none'">
         <span>Progetto Indipendente di Ricerca &amp; Ingegneria di <strong>Alessandro Mainardi</strong></span>
         <span style="color: var(--accent);">→</span>
       </a>
@@ -724,16 +754,15 @@
               Come Citare (BibTeX):
             </div>
             <div class="citation-snippet" id="bibtexSnippet">
-              <button class="copy-btn" onclick="copyBibtex()">Copia</button>
-@article{mainardi2026rosettaedge,
-  author  = {Mainardi, Alessandro},
-  title   = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},
-  journal = {Technical Monograph in Health Informatics},
-  year    = {2026},
-  doi     = {10.5281/zenodo.23781231},
-  note    = {Independent Technical Monograph. ORCID: 0009-0003-7003-7247}
-}
-            </div>
+              <button type="button" class="copy-btn" onclick="copyBibtex()">Copia</button>@techreport{mainardi2026rosettaedge,
+  author      = {Mainardi, Alessandro},
+  title       = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},
+  type        = {Technical Monograph},
+  institution = {Zenodo},
+  year        = {2026},
+  doi         = {10.5281/zenodo.23781231},
+  note        = {Independent Open-Source Monograph. ORCID: 0009-0003-7003-7247}
+}</div>
           </div>
         </div>
       </div>
@@ -845,32 +874,32 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="code-pill">15074-8</span></td>
-                <td><strong>Glucosio Basale (Siero/Plasma)</strong></td>
+                <td><span class="code-pill">2345-7</span></td>
+                <td><strong>Glucosio Sierico / Plasmatico</strong></td>
                 <td><code>.bloodGlucose</code></td>
                 <td><code>mg/dL</code></td>
-                <td>Pass-through; Gate: [10, 1500] mg/dL</td>
+                <td>Pass-through (anche <code>1558-6</code> a digiuno); Gate: [15, 1200] mg/dL</td>
               </tr>
               <tr>
-                <td><span class="code-pill">2345-7</span></td>
-                <td><strong>Glucosio (Moli/Volume)</strong></td>
+                <td><span class="code-pill">15074-8</span></td>
+                <td><strong>Glucosio (Moli/Volume nel Sangue)</strong></td>
                 <td><code>.bloodGlucose</code></td>
                 <td><code>mmol/L</code></td>
-                <td>Conversione molare: &times; 18.0182 &rarr; mg/dL</td>
+                <td>Conversione molare: &times; 18.0182 &rarr; mg/dL; Gate: [15, 1200] mg/dL</td>
               </tr>
               <tr>
                 <td><span class="code-pill">2093-3</span></td>
                 <td><strong>Colesterolo Totale</strong></td>
                 <td><code>SwiftData FHIR R4 Vault</code></td>
                 <td><code>mg/dL</code></td>
-                <td>Isolamento chimica clinica; Gate: [20, 1000] mg/dL</td>
+                <td>Isolamento chimica clinica; se mmol/L &rarr; &times; 38.67</td>
               </tr>
               <tr>
                 <td><span class="code-pill">2085-9</span></td>
                 <td><strong>Colesterolo HDL</strong></td>
                 <td><code>SwiftData FHIR R4 Vault</code></td>
                 <td><code>mg/dL</code></td>
-                <td>Isolamento chimica clinica; Gate: [5, 300] mg/dL</td>
+                <td>Isolamento chimica clinica; se mmol/L &rarr; &times; 38.67</td>
               </tr>
               <tr>
                 <td><span class="code-pill">2571-8</span></td>
@@ -884,21 +913,21 @@
                 <td><strong>Pressione Arteriosa Sistolica</strong></td>
                 <td><code>.bloodPressureSystolic</code></td>
                 <td><code>mm[Hg]</code></td>
-                <td>Triage ESC/ESH 2023; Gate: [40, 350] mmHg</td>
+                <td>Triage ESC/ESH 2023; Gate: [40, 300] mmHg</td>
               </tr>
               <tr>
                 <td><span class="code-pill">8462-4</span></td>
                 <td><strong>Pressione Arteriosa Diastolica</strong></td>
                 <td><code>.bloodPressureDiastolic</code></td>
                 <td><code>mm[Hg]</code></td>
-                <td>Triage ESC/ESH 2023; Gate: [20, 200] mmHg</td>
+                <td>Triage ESC/ESH 2023; Gate: [30, 200] mmHg</td>
               </tr>
               <tr>
                 <td><span class="code-pill">8867-4</span></td>
                 <td><strong>Frequenza Cardiaca</strong></td>
                 <td><code>.heartRate</code></td>
                 <td><code>/min</code></td>
-                <td>Unità target: count/min; Gate: [10, 300] bpm</td>
+                <td>Unità target: count/min; Gate: [25, 260] bpm</td>
               </tr>
               <tr>
                 <td><span class="code-pill">2708-6</span></td>
@@ -1038,7 +1067,7 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; 2026 Alessandro Mainardi &middot; Progetto Indipendente Open-Source &middot; Rilasciato con licenza <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--text-muted);" target="_blank" rel="noopener">CC BY 4.0</a>.
+          &copy; 2026 Alessandro Mainardi &middot; Progetto Indipendente Open-Source &middot; Codice: <a href="https://www.gnu.org/licenses/gpl-3.0.html" style="color:var(--text-muted);" target="_blank" rel="noopener noreferrer">GPL-3.0</a> &middot; Monografia e Docs: <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--text-muted);" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
         </div>
         <div>
           Ingegneria del Software Sanitario ed Interoperabilità Semantica Edge
@@ -1066,13 +1095,14 @@
 
     function copyBibtex() {
       const code = [
-        "@article{mainardi2026rosettaedge,",
-        "  author  = {Mainardi, Alessandro},",
-        "  title   = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},",
-        "  journal = {Technical Monograph in Health Informatics},",
-        "  year    = {2026},",
-        "  doi     = {10.5281/zenodo.23781231},",
-        "  note    = {Independent Technical Monograph. ORCID: 0009-0003-7003-7247}",
+        "@techreport{mainardi2026rosettaedge,",
+        "  author      = {Mainardi, Alessandro},",
+        "  title       = {{RosettaEdge: Un'Architettura Mobile Edge Zero-Cloud per l'Interoperabilit{\\`a} Semantica tra Fascicolo Sanitario Elettronico (HL7 CDA) e Apple HealthKit}},",
+        "  type        = {Technical Monograph},",
+        "  institution = {Zenodo},",
+        "  year        = {2026},",
+        "  doi         = {10.5281/zenodo.23781231},",
+        "  note        = {Independent Open-Source Monograph. ORCID: 0009-0003-7003-7247}",
         "}"
       ].join("\n");
       navigator.clipboard.writeText(code).then(() => {
